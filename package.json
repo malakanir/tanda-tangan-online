@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Tandatangan — free online signature maker that works entirely in the browser.",
+  "description": "Tanda Tangan Online - free online signature maker and document signer that runs entirely in the browser.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

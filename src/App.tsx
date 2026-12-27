@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Languages, Moon, Signature as SignatureIcon, Sun } from 'lucide-react';
+import { Check, Feather, Languages, Moon, Sun } from 'lucide-react';
 import { detectLocale, strings, type Locale } from './i18n';
 import { SignatureApp } from './components/SignatureApp';
 import { InfoSections } from './components/InfoSections';
@@ -21,7 +21,7 @@ function applyTheme(dark: boolean) {
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.remove();
   const meta = document.createElement('meta');
   meta.name = 'theme-color';
-  meta.content = dark ? '#0f0f0f' : '#ffffff';
+  meta.content = dark ? '#0c1312' : '#f7f4ee';
   document.head.append(meta);
 }
 
@@ -134,10 +134,16 @@ export default function App() {
       <header className="site-header">
         <a href={import.meta.env.BASE_URL} className="brand" aria-label={t.brand}>
           <span className="brand-mark" aria-hidden="true">
-            <SignatureIcon size={16} strokeWidth={2.25} />
+            <Feather size={17} strokeWidth={2.25} />
           </span>
-          {t.brand}
+          <span className="brand-name">{t.brand}</span>
         </a>
+        {!editing && (
+          <nav className="header-nav" aria-label={t.brand}>
+            <a href="#how">{t.howTitle}</a>
+            <a href="#faq">{t.faqTitle}</a>
+          </nav>
+        )}
         <div className="header-actions">
           <LanguageMenu locale={locale} t={t} onChange={changeLocale} />
           <button
@@ -154,6 +160,7 @@ export default function App() {
       <main id="main" className="site-main" tabIndex={-1}>
         {!editing && (
           <section className="hero">
+            <p className="hero-eyebrow">{t.heroEyebrow}</p>
             <h1 className="hero-title">
               {t.heroTitle}
               <span className="hero-accent">{t.heroAccent}</span>
@@ -166,21 +173,21 @@ export default function App() {
       </main>
       {!editing && (
         <footer className="site-footer">
-          <hr className="footer-rule" />
           <div className="footer-inner">
-            <nav aria-labelledby="more-tools" className="footer-tools">
-              <span id="more-tools" className="footer-label">
-                {t.moreTools}
+            <div className="footer-brand">
+              <span className="footer-mark" aria-hidden="true">
+                <Feather size={17} strokeWidth={2.25} />
               </span>
-              {t.footerTools.map((tool) => (
-                <a key={tool.href} href={tool.href}>
-                  {tool.label}
-                </a>
-              ))}
+              <div className="footer-copy">
+                <p className="footer-name">{t.brand}</p>
+                <p className="footer-note">{t.footerNote}</p>
+              </div>
+            </div>
+            <nav className="footer-nav" aria-label={t.brand}>
+              <a href="#how">{t.howTitle}</a>
+              <a href="#faq">{t.faqTitle}</a>
+              <a href="#main">{t.backToTop}</a>
             </nav>
-            <a className="footer-made" href="https://zakiego.com" target="_blank" rel="noreferrer">
-              {t.madeBy} Zakiego
-            </a>
           </div>
         </footer>
       )}

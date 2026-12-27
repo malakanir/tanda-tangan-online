@@ -16,7 +16,7 @@ export function InfoSections({ t }: { t: Strings }) {
 
   return (
     <div className="info-sections">
-      <section aria-labelledby="how" className="info-section">
+      <section aria-labelledby="how" className="info-section info-section--how">
         <h2 id="how">{t.howTitle}</h2>
         <ol className="how-grid">
           {t.howSteps.map((step, index) => (
@@ -29,7 +29,7 @@ export function InfoSections({ t }: { t: Strings }) {
         </ol>
       </section>
 
-      <section aria-labelledby="faq" className="info-section">
+      <section aria-labelledby="faq" className="info-section info-section--faq">
         <h2 id="faq">{t.faqTitle}</h2>
         <div className="faq-list">
           {t.faq.map((item, index) => {

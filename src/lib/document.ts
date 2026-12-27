@@ -409,8 +409,8 @@ export async function exportDocument(
     if (edited) return edited;
     const { PDFDocument } = await import('pdf-lib');
     const pdf = await PDFDocument.create();
-    pdf.setCreator('Tandatangan');
-    pdf.setProducer('Tandatangan');
+    pdf.setCreator('Tanda Tangan Online');
+    pdf.setProducer('Tanda Tangan Online');
     pdf.setTitle(base);
     for (let i = 0; i < total; i += 1) {
       const page = doc.pages[i];

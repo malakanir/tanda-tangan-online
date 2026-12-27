@@ -19,9 +19,8 @@ export interface Strings {
   language: string;
   languageName: string;
   toggleTheme: string;
-  madeBy: string;
-  moreTools: string;
   brand: string;
+  heroEyebrow: string;
   heroTitle: string;
   heroAccent: string;
   heroSubtitle: string;
@@ -120,7 +119,8 @@ export interface Strings {
   howSteps: HowToStep[];
   faqTitle: string;
   faq: FaqItem[];
-  footerTools: { label: string; href: string }[];
+  footerNote: string;
+  backToTop: string;
   fileLoadingHint: string;
   signaturePickerTitle: string;
   pickSignatureHint: string;
@@ -147,20 +147,19 @@ const enNum = new Intl.NumberFormat('en-US').format;
 const id: Strings = {
   locale: 'id',
   htmlLang: 'id-ID',
-  title: 'Buat Tanda Tangan Online Gratis, Tempel ke PDF | Tandatangan',
+  title: 'Tanda Tangan Online Gratis — Buat, Unduh, Tempel ke PDF',
   description:
-    'Gambar, ketik, atau foto tanda tangan, lalu unduh PNG transparan atau tempel ke PDF dan foto dokumen. Gratis, tanpa akun, file tidak diunggah.',
+    'Buat tanda tangan dengan menggambar, mengetik nama, atau memotret coretan di kertas. Unduh PNG transparan atau tempelkan langsung ke PDF dan foto dokumen. Gratis, tanpa akun, file tetap di perangkatmu.',
   skipToContent: 'Langsung ke isi',
   language: 'Bahasa',
   languageName: 'Bahasa Indonesia',
   toggleTheme: 'Ganti mode gelap',
-  madeBy: 'Dibuat oleh',
-  moreTools: 'Alat lainnya',
-  brand: 'Tandatangan',
-  heroTitle: 'Buat tanda tangan online ',
-  heroAccent: 'gratis',
+  brand: 'Tanda Tangan Online',
+  heroEyebrow: 'Gratis · Tanpa akun · File tetap di perangkatmu',
+  heroTitle: 'Tanda tangan siap pakai untuk ',
+  heroAccent: 'dokumen apa pun',
   heroSubtitle:
-    'Gambar, ketik, atau foto tanda tangan kamu — lalu unduh PNG transparan atau tempel langsung ke PDF dan foto dokumen. Tanpa akun, tanpa unggah.',
+    'Gambar di kanvas, ketik namamu dengan gaya tulisan tangan, atau potret tanda tangan di kertas. Setelah itu unduh PNG transparan atau tempelkan ke PDF dan gambar.',
   makerTitle: 'Buat tanda tangan',
   makerDescription: 'Gambar, ketik, atau foto tanda tangan kamu.',
   tabs: { draw: 'Gambar', type: 'Ketik', photo: 'Foto' },
@@ -177,7 +176,7 @@ const id: Strings = {
   namePlaceholder: 'Tulis nama',
   nameEmpty: 'Tulis nama dulu, tanda tangannya muncul di sini.',
   fontLabel: 'Gaya tulisan',
-  sampleWord: 'Tandatangan',
+  sampleWord: 'Nama Kamu',
   photoTitle: 'Foto tanda tangan di kertas',
   photoDescription:
     'Tanda tangan di kertas putih, lalu foto dari atas dengan cahaya terang. Latar kertasnya dibuang otomatis.',
@@ -261,57 +260,51 @@ const id: Strings = {
   howTitle: 'Cara pakai',
   howSteps: [
     {
-      title: 'Buat tanda tangan',
-      body: 'Gambar dengan jari atau mouse, ketik nama lalu pilih gaya tulisan, atau foto tanda tangan kamu di kertas. Latar belakangnya dibuang otomatis.',
+      title: 'Pilih cara membuatnya',
+      body: 'Coret langsung di kanvas dengan jari atau mouse, ketik nama lalu pilih gaya tulisan, atau unggah foto tanda tangan di kertas. Latar foto dibersihkan otomatis.',
     },
     {
-      title: 'Unduh atau tempel',
-      body: 'Unduh PNG transparan untuk Word, Google Docs, atau Canva. Atau buka PDF atau foto dokumen, lalu tempel tanda tangannya.',
+      title: 'Simpan atau tempel',
+      body: 'Unduh PNG transparan untuk dokumen Word, slide, atau desain. Untuk PDF dan foto dokumen, buka langsung di editor di halaman ini lalu letakkan tanda tangannya.',
     },
     {
-      title: 'Atur, lalu unduh',
-      body: 'Geser dan ubah ukurannya, tambah tanggal dan nama terang, paraf di setiap halaman, lalu unduh dokumen yang sudah ditandatangani.',
+      title: 'Rapikan, lalu unduh',
+      body: 'Atur posisi, ukuran, dan sudut tanda tangan, tambahkan nama terang atau tanggal, dan salin ke semua halaman bila perlu. Unduh hasilnya dalam format PDF atau gambar.',
     },
   ],
   faqTitle: 'Pertanyaan umum',
   faq: [
     {
-      q: 'Apakah dokumen saya diunggah ke server?',
-      a: 'Tidak. Membuat tanda tangan, membuka PDF, menempel, sampai mengunduh, semuanya berjalan di browser di perangkat kamu. File tidak pernah dikirim ke mana pun, termasuk ke kami.',
+      q: 'Apakah file saya dikirim ke server?',
+      a: 'Tidak. Seluruh proses — membuat tanda tangan, membaca PDF, menempel, hingga mengunduh — berjalan di browser perangkatmu. Tidak ada file yang dikirim ke server kami atau pihak lain.',
     },
     {
-      q: 'Apakah tanda tangan ini sah secara hukum?',
-      a: 'Ini gambar tanda tangan, sama seperti tanda tangan yang dipindai lalu ditempel. Ini bukan tanda tangan elektronik tersertifikasi dari Penyelenggara Sertifikasi Elektronik (PSrE), dan alat ini tidak membuat meterai. Banyak pihak menerima dokumen seperti ini untuk keperluan sehari-hari. Kalau dokumen kamu mensyaratkan tanda tangan tersertifikasi atau e-Meterai, tanyakan dulu ke pihak yang meminta.',
+      q: 'Apakah tanda tangan ini sah?',
+      a: 'Alat ini menghasilkan gambar tanda tangan, bukan tanda tangan elektronik tersertifikasi. Fungsinya mirip memindai tanda tangan di kertas lalu menempelkannya ke dokumen. Untuk keperluan resmi yang mewajibkan tanda tangan tersertifikasi atau e-Meterai, ikuti ketentuan instansi yang meminta.',
     },
     {
-      q: 'Lebih baik tinta biru atau hitam?',
-      a: 'Dua-duanya umum. Banyak orang memilih biru supaya tanda tangan asli mudah dibedakan dari fotokopi. Kalau pihak yang meminta punya aturan, ikuti aturan itu. Kalau tidak, pilih warna yang mirip pulpen yang biasa kamu pakai.',
+      q: 'Sebaiknya pakai tinta hitam atau biru?',
+      a: 'Keduanya lazim. Tinta biru memudahkan orang membedakan tanda tangan asli dari salinan fotokopi, sedangkan hitam terlihat seragam dengan teks cetak. Kalau tidak ada aturan khusus, pakai warna yang paling mirip dengan pulpenmu sehari-hari.',
     },
     {
-      q: 'Bisa paraf di setiap halaman?',
-      a: 'Bisa. Tempel paraf di satu halaman, atur posisi dan ukurannya, lalu pilih Tempel di semua halaman. Setiap salinan tetap bisa digeser atau dihapus satu per satu.',
+      q: 'Bisakah saya membubuhkan paraf di tiap halaman?',
+      a: 'Bisa. Letakkan paraf di satu halaman, atur ukuran dan posisinya, lalu pilih Tempel di semua halaman. Masing-masing salinan masih bisa digeser atau dihapus sendiri-sendiri.',
     },
     {
-      q: 'Ada batas ukuran atau jumlah halaman PDF?',
-      a: 'Tidak ada batas dari kami, karena file tidak diunggah. Batasnya memori perangkat kamu. Halaman baru dirender saat kamu menggulir, jadi PDF ratusan halaman tetap bisa dibuka, meski file yang sangat besar bisa terasa lambat di HP. PDF yang dikunci kata sandi perlu dibuka kuncinya dulu.',
+      q: 'Adakah batas ukuran atau jumlah halaman PDF?',
+      a: 'Karena file tidak diunggah, batasnya ada pada memori perangkatmu. Halaman PDF ditampilkan saat diperlukan, jadi dokumen ratusan halaman biasanya tetap terbuka; hanya saja file berukuran sangat besar bisa terasa berat di ponsel. PDF yang terkunci kata sandi harus dibuka dulu.',
     },
     {
-      q: 'Bisa dipakai tanpa internet?',
-      a: 'Setelah halaman terbuka, tidak ada yang dikirim ke server, jadi koneksi yang putus tidak menghapus pekerjaan kamu. Pembaca PDF dan font tulisan tangan baru diunduh saat pertama dipakai, jadi buka dokumen atau tab Ketik sekali selagi online.',
+      q: 'Apakah bisa dipakai tanpa koneksi internet?',
+      a: 'Setelah situs termuat, tidak ada data yang dikirim keluar sehingga koneksi yang terputus tidak menghapus pekerjaanmu. Pembaca PDF dan font tulisan tangan diunduh saat pertama kali dibutuhkan, jadi bukalah dokumen atau tab Ketik sekali ketika masih online.',
     },
     {
-      q: 'Apakah tanda tangan saya disimpan?',
-      a: 'Hanya kalau kamu menyalakan Simpan di browser ini. Tanda tangan disimpan di browser perangkat ini saja, paling banyak 3, dan bisa kamu hapus kapan saja. Kalau tidak dinyalakan, semuanya hilang saat halaman ditutup.',
+      q: 'Di mana tanda tangan saya disimpan?',
+      a: 'Di memori browser, kecuali kamu mengaktifkan Simpan di browser ini. Dengan opsi itu, paling banyak tiga tanda tangan disimpan di perangkat ini dan bisa dihapus kapan saja. Tanpa opsi itu, semuanya hilang begitu halaman ditutup.',
     },
   ],
-  footerTools: [
-    { label: 'Timer', href: 'https://timer.zakiego.com/id' },
-    { label: 'Stopwatch', href: 'https://stopwatch.zakiego.com/id' },
-    { label: 'Jam', href: 'https://time.zakiego.com/id' },
-    { label: 'Zona waktu', href: 'https://timezone.zakiego.com/id' },
-    { label: 'Fokus', href: 'https://focus.zakiego.com/id' },
-    { label: 'Blur', href: 'https://blur.zakiego.com' },
-  ],
+  footerNote: 'Tanda tangan online gratis. Semua diproses di browser perangkatmu — tanpa unggahan, tanpa akun.',
+  backToTop: 'Kembali ke atas',
   fileLoadingHint: 'File kamu tidak diunggah ke mana pun. Semua diproses di perangkat ini.',
   signaturePickerTitle: 'Pilih tanda tangan',
   pickSignatureHint: 'Pilih tanda tangan untuk ditempel di halaman ini.',
@@ -335,20 +328,19 @@ const id: Strings = {
 const en: Strings = {
   locale: 'en',
   htmlLang: 'en',
-  title: 'Free Online Signature Maker, Sign PDFs | Tandatangan',
+  title: 'Free Online Signature Maker — Draw, Type, Sign PDFs',
   description:
-    'Draw, type or photograph your signature, then download a transparent PNG or place it on a PDF or a photo of a document. Free, no account, files are never uploaded.',
+    'Create a signature by drawing, typing your name, or photographing ink on paper. Download a transparent PNG or place it straight onto a PDF or an image. Free, no account, and your files stay on your device.',
   skipToContent: 'Skip to content',
   language: 'Language',
   languageName: 'English',
   toggleTheme: 'Toggle dark mode',
-  madeBy: 'Made by',
-  moreTools: 'More tools',
-  brand: 'Tandatangan',
-  heroTitle: 'Make a signature ',
-  heroAccent: 'for free',
+  brand: 'Online Signature',
+  heroEyebrow: 'Free · No account · Files stay on your device',
+  heroTitle: 'A signature ready for ',
+  heroAccent: 'any document',
   heroSubtitle:
-    'Draw, type or photograph your signature — then download a transparent PNG or place it straight onto a PDF or a photo of a document. No account, no uploads.',
+    'Draw on the canvas, type your name in a handwriting style, or photograph a signature on paper. Then download a transparent PNG or place it on a PDF or image.',
   makerTitle: 'Make your signature',
   makerDescription: 'Draw, type or photograph your signature.',
   tabs: { draw: 'Draw', type: 'Type', photo: 'Photo' },
@@ -365,7 +357,7 @@ const en: Strings = {
   namePlaceholder: 'Type your name',
   nameEmpty: 'Type your name and the signature shows up here.',
   fontLabel: 'Handwriting style',
-  sampleWord: 'Tandatangan',
+  sampleWord: 'Your Name',
   photoTitle: 'Photograph your signature on paper',
   photoDescription:
     'Sign on white paper, then take the photo from straight above in good light. The paper background is removed for you.',
@@ -448,57 +440,51 @@ const en: Strings = {
   howTitle: 'How it works',
   howSteps: [
     {
-      title: 'Make your signature',
-      body: 'Draw it with a finger or mouse, type your name and pick a handwriting style, or photograph your signature on paper. The background is removed for you.',
+      title: 'Pick how to make it',
+      body: 'Scribble straight onto the canvas with a finger or mouse, type your name and pick a handwriting style, or upload a photo of ink on paper. The photo background is cleaned up for you.',
     },
     {
-      title: 'Download or place it',
-      body: 'Download a transparent PNG for Word, Google Docs or Canva. Or open a PDF or a photo of a document and place the signature on it.',
+      title: 'Save it or place it',
+      body: 'Download a transparent PNG for Word, slides or design work. For PDFs and images of documents, open them in the editor on this page and drop the signature in.',
     },
     {
-      title: 'Adjust, then download',
-      body: 'Move and resize it, add the date and your printed name, initial every page, then download the signed document.',
+      title: 'Tidy up, then download',
+      body: 'Set the position, size and angle, add your printed name or the date, and copy it to every page if you like. Then download the result as a PDF or image.',
     },
   ],
-  faqTitle: 'Common questions',
+  faqTitle: 'Questions and answers',
   faq: [
     {
-      q: 'Are my documents uploaded to a server?',
-      a: 'No. Making the signature, opening the PDF, placing it and downloading the result all happen in the browser on your device. Your files are never sent anywhere, including to us.',
+      q: 'Are my files sent to a server?',
+      a: 'No. Everything — making the signature, reading the PDF, placing it and downloading — happens in your browser. No file is sent to our servers or anyone else\u2019s.',
     },
     {
       q: 'Is this signature legally valid?',
-      a: 'This is an image of your signature, like a scanned signature pasted onto a page. It is not a certified electronic signature from a certification authority (in Indonesia, a PSrE), and this tool does not make stamps or e-Meterai. Many people accept documents signed this way for everyday paperwork. If yours requires a certified signature or an e-Meterai, check with whoever asked for it.',
+      a: 'This tool produces an image of a signature, not a certified electronic signature. It works like scanning ink from paper and pasting it onto a document. For official matters that require a certified signature or an e-Meterai, follow the rules of the organisation asking for it.',
     },
     {
-      q: 'Should I sign in blue or black ink?',
-      a: 'Both are common. Many people pick blue so an original is easy to tell apart from a photocopy. If whoever asked for the document has a rule, follow it. Otherwise, pick the color of the pen you usually use.',
+      q: 'Should I use black or blue ink?',
+      a: 'Both are common. Blue makes it easy to tell an original from a photocopy, while black blends in with printed text. If there is no particular rule, use whichever looks closest to the pen you reach for every day.',
     },
     {
-      q: 'Can I initial every page?',
-      a: 'Yes. Place your initials on one page, set the position and size, then choose Place on every page. Each copy can still be moved or deleted on its own.',
+      q: 'Can I add initials to every page?',
+      a: 'Yes. Place your initials on one page, set the size and position, then choose Place on every page. Each copy can still be moved or deleted on its own.',
     },
     {
-      q: 'Is there a PDF size or page limit?',
-      a: "Not from us, since nothing is uploaded. The limit is your device's memory. Pages render as you scroll, so a PDF with hundreds of pages still opens, though a very large file can feel slow on a phone. Password-protected PDFs need to be unlocked first.",
+      q: 'Is there a size or page limit for PDFs?',
+      a: 'Since nothing is uploaded, the only limit is your device\u2019s memory. PDF pages are drawn as needed, so a document with hundreds of pages usually still opens; only very large files can feel heavy on a phone. A PDF locked with a password has to be unlocked first.',
     },
     {
-      q: 'Does it work offline?',
-      a: "Once the page is open, nothing is sent to a server, so a dropped connection won't lose your work. The PDF reader and the handwriting fonts download the first time you use them, so open a document or the Type tab once while you're online.",
+      q: 'Does it work without an internet connection?',
+      a: 'Once the site has loaded, no data is sent out, so a dropped connection will not erase your work. The PDF reader and handwriting fonts are downloaded the first time they are needed, so open a document or the Type tab once while you are still online.',
     },
     {
-      q: 'Is my signature saved?',
-      a: 'Only if you turn on Save in this browser. Signatures are then kept in this browser on this device, three at most, and you can delete them any time. Otherwise everything is gone when you close the page.',
+      q: 'Where is my signature stored?',
+      a: 'In browser memory, unless you turn on Save in this browser. With that option, up to three signatures are kept on this device and you can delete them at any time. Without it, everything is gone as soon as you close the page.',
     },
   ],
-  footerTools: [
-    { label: 'Timer', href: 'https://timer.zakiego.com/en' },
-    { label: 'Stopwatch', href: 'https://stopwatch.zakiego.com/en' },
-    { label: 'Time', href: 'https://time.zakiego.com/en' },
-    { label: 'Time zones', href: 'https://timezone.zakiego.com/en' },
-    { label: 'Focus', href: 'https://focus.zakiego.com/en' },
-    { label: 'Blur', href: 'https://blur.zakiego.com' },
-  ],
+  footerNote: 'Free online signatures. Everything runs in your browser — no uploads, no account.',
+  backToTop: 'Back to top',
   fileLoadingHint: 'Your files are never uploaded. Everything runs on this device.',
   signaturePickerTitle: 'Choose a signature',
   pickSignatureHint: 'Pick a signature to place on this page.',
