@@ -1,12 +1,12 @@
-import type { SignatureResult } from './signature';
+﻿import type { SignatureResult } from './signature';
 
 export interface SavedSignature extends SignatureResult {
   id: string;
   createdAt: number;
 }
 
-const SAVED_KEY = 'olsign.saved.v1';
-const SAVE_ENABLED_KEY = 'olsign.saveEnabled.v1';
+const SAVED_KEY = 'tanda-tangan-online.saved.v1';
+const SAVE_ENABLED_KEY = 'tanda-tangan-online.saveEnabled.v1';
 export const MAX_SAVED = 3;
 
 export function loadSavedSignatures(): SavedSignature[] {
