@@ -1,0 +1,16 @@
+{
+  "name": "Tandatangan — Buat Tanda Tangan Online Gratis",
+  "short_name": "Tandatangan",
+  "description": "Buat tanda tangan online gratis, tempel ke PDF dan foto dokumen. Semua diproses di browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "lang": "id",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

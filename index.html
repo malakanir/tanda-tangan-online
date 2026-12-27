@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Buat Tanda Tangan Online Gratis, Tempel ke PDF | Tandatangan</title>
+    <meta
+      name="description"
+      content="Gambar, ketik, atau foto tanda tangan, lalu unduh PNG transparan atau tempel ke PDF dan foto dokumen. Gratis, tanpa akun, file tidak diunggah."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f0f" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <script>
+      // Apply the saved theme before first paint so dark mode never flashes white.
+      ;(() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const isDark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', isDark);
+          if (saved) {
+            for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.remove();
+            const meta = document.createElement('meta');
+            meta.name = 'theme-color';
+            meta.content = isDark ? '#0f0f0f' : '#ffffff';
+            document.head.append(meta);
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
